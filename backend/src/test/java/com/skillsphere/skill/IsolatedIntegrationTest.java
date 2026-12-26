@@ -18,7 +18,11 @@ abstract class IsolatedIntegrationTest {
         registry.add("spring.datasource.username", () -> "sa");
         registry.add("spring.datasource.password", () -> "");
         registry.add("spring.datasource.driver-class-name", () -> "org.h2.Driver");
+
+        // Hibernate manages the test schema; Flyway is disabled for H2 tests.
         registry.add("spring.jpa.hibernate.ddl-auto", () -> "create-drop");
+        registry.add("spring.flyway.enabled", () -> "false");
+
         registry.add("app.security.jwt.secret", () -> JWT_SECRET);
     }
 
