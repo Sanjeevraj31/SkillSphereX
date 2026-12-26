@@ -1,3 +1,4 @@
+import { API_BASE_URL } from './api.config';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -5,7 +6,7 @@ import { Certification, CertificateAuthenticityResponse } from './feature-models
 
 @Injectable({ providedIn: 'root' })
 export class CertificationService {
-  private readonly apiUrl = 'http://localhost:8080/api/certifications';
+  private readonly apiUrl = `${API_BASE_URL}/certifications`;
 
   constructor(private http: HttpClient) {}
 

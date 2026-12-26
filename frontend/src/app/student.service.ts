@@ -1,3 +1,4 @@
+import { API_BASE_URL } from './api.config';
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
@@ -10,7 +11,7 @@ import {
 
 @Injectable({ providedIn: 'root' })
 export class StudentService {
-  private readonly apiUrl = 'http://localhost:8080/api/students';
+  private readonly apiUrl = `${API_BASE_URL}/students`;
 
   constructor(private http: HttpClient) {}
 
@@ -40,7 +41,7 @@ export class StudentService {
 
   getMyGapReport(frameworkId: number): Observable<CompetencyGapReport> {
     return this.http.get<CompetencyGapReport>(
-      `http://localhost:8080/api/frameworks/${frameworkId}/gap-report/me`
+      `${API_BASE_URL}/frameworks/${frameworkId}/gap-report/me`
     );
   }
 }

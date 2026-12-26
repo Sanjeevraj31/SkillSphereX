@@ -16,6 +16,7 @@ import { CourseService } from './course.service';
 import { CareerService } from './career.service';
 import { LearningService } from './learning.service';
 import { PlatformExtensionsService } from './platform-extensions.service';
+import { API_BASE_URL } from './api.config';
 import {
   Assessment,
   Certification,
@@ -55,6 +56,7 @@ interface Employee {
   styleUrl: './app.scss'
 })
 export class WorkspaceComponent implements OnInit {
+  readonly apiBaseUrl = API_BASE_URL;
     private _currentPage:
     | 'dashboard'
     | 'employees'
@@ -94,7 +96,7 @@ export class WorkspaceComponent implements OnInit {
   showForm = false;
   editingId: number | null = null;
   employee: Employee = this.emptyEmployee();
-  private readonly employeeApiUrl = 'http://localhost:8080/api/employees';
+  private readonly employeeApiUrl = `${API_BASE_URL}/employees`;
 
   skills: Skill[] = [];
   skillsLoading = false;

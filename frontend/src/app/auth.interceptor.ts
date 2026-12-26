@@ -3,11 +3,12 @@ import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
 import { AuthService } from './auth.service';
+import { API_BASE_URL } from './api.config';
 
 export const authInterceptor: HttpInterceptorFn = (request, next) => {
   const auth = inject(AuthService);
   const router = inject(Router);
-  const isApi = request.url.startsWith('http://localhost:8080/api/') || request.url.startsWith('/api/');
+  const isApi = request.url.startsWith(API_BASE_URL) || request.url.startsWith('/api/');
   const token = isApi ? auth.token : null;
   const authenticatedRequest = token
     ? request.clone({ setHeaders: { Authorization: `Bearer ${token}` } })

@@ -1,3 +1,4 @@
+import { API_BASE_URL } from './api.config';
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
@@ -76,8 +77,8 @@ export interface LearningResourceRecommendation {
 
 @Injectable({ providedIn: 'root' })
 export class LearningService {
-  private readonly apiUrl = 'http://localhost:8080/api/learning';
-  private readonly adminApiUrl = 'http://localhost:8080/api/admin/learning';
+  private readonly apiUrl = `${API_BASE_URL}/learning`;
+  private readonly adminApiUrl = `${API_BASE_URL}/admin/learning`;
 
   constructor(private readonly http: HttpClient) {}
 

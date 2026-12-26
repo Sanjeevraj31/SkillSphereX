@@ -2,10 +2,11 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Assessment } from './feature-models';
+import { API_BASE_URL } from './api.config';
 
 @Injectable({ providedIn: 'root' })
 export class AssessmentService {
-  private readonly apiUrl = 'http://localhost:8080/api/assessments';
+  private readonly apiUrl = `${API_BASE_URL}/assessments`;
 
   constructor(private http: HttpClient) {}
 

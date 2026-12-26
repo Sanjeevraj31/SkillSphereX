@@ -1075,7 +1075,7 @@
                   </button>
                   <button *ngIf="isHrAdmin && item.status === 'ISSUED'" class="delete-btn" type="button"
                     (click)="revokeAchievementCertificate(item)">Revoke</button>
-                  <a [href]="'http://localhost:8080/api/certificates/verify/' + item.verificationToken"
+                  <a [href]="apiBaseUrl + '/certificates/verify/' + item.verificationToken"
                     target="_blank" rel="noopener">Verify</a>
                 </td>
               </tr>

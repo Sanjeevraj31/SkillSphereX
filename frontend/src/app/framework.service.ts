@@ -1,3 +1,4 @@
+import { API_BASE_URL } from './api.config';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -5,7 +6,7 @@ import { CompetencyFramework, FrameworkSkillRequirement, CompetencyGap, Competen
 
 @Injectable({ providedIn: 'root' })
 export class FrameworkService {
-  private readonly apiUrl = 'http://localhost:8080/api/frameworks';
+  private readonly apiUrl = `${API_BASE_URL}/frameworks`;
 
   constructor(private http: HttpClient) {}
 

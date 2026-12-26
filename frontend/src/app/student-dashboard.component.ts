@@ -1,4 +1,5 @@
 import { CommonModule } from '@angular/common';
+import { API_BASE_URL } from './api.config';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -746,7 +747,7 @@ export class StudentDashboardComponent implements OnInit {
   }
 
   verificationUrl(certificate: IssuedCertificate): string {
-    return `http://localhost:8080/api/certificates/verify/${certificate.verificationToken}`;
+    return `${API_BASE_URL}/certificates/verify/${certificate.verificationToken}`;
   }
 
   badgeClass(status: string | undefined): string {

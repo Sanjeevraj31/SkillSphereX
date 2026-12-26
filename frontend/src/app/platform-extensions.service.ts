@@ -1,3 +1,4 @@
+import { API_BASE_URL } from './api.config';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -7,7 +8,7 @@ import { Training, SystemReport, AuditLogEntry, PromotionCriteriaItem, ApprovalR
   providedIn: 'root'
 })
 export class PlatformExtensionsService {
-  private readonly baseUrl = 'http://localhost:8080/api';
+  private readonly baseUrl = `${API_BASE_URL}`;
   private trainingUrl = `${this.baseUrl}/trainings`;
   private reportUrl = `${this.baseUrl}/reports`;
   private auditUrl = `${this.baseUrl}/audit/logs`;

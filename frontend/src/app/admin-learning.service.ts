@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { API_BASE_URL } from './api.config';
 import { AssessmentQuestion, LearnerAssessment } from './learning.service';
 import { CreateAssessmentWithQuestionsRequest, ScorecardEmail } from './feature-models';
 
@@ -72,7 +73,7 @@ export interface AdminResource {
 
 @Injectable({ providedIn: 'root' })
 export class AdminLearningService {
-  private readonly adminUrl = 'http://localhost:8080/api/admin';
+  private readonly adminUrl = `${API_BASE_URL}/admin`;
 
   constructor(private readonly http: HttpClient) {}
 

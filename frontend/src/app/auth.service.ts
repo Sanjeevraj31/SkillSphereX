@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, signal } from '@angular/core';
 import { Observable, tap } from 'rxjs';
+import { API_BASE_URL } from './api.config';
 
 export interface AuthUser {
   username: string;
@@ -38,7 +39,7 @@ interface AuthSession {
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private readonly apiUrl = 'http://localhost:8080/api/auth';
+  private readonly apiUrl = `${API_BASE_URL}/auth`;
   private readonly session = signal<AuthSession | null>(null);
   private readonly authorizationError = signal('');
 

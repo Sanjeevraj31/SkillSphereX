@@ -1,3 +1,4 @@
+import { API_BASE_URL } from './api.config';
 
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
@@ -8,7 +9,7 @@ import { Skill } from './skill';
   providedIn: 'root'
 })
 export class SkillService {
-  private readonly apiUrl = 'http://localhost:8080/api/skills';
+  private readonly apiUrl = `${API_BASE_URL}/skills`;
 
   constructor(private http: HttpClient) {}
 

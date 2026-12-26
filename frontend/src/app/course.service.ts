@@ -1,3 +1,4 @@
+import { API_BASE_URL } from './api.config';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -5,7 +6,7 @@ import { Course, CourseEnrollment, LearningPath } from './feature-models';
 
 @Injectable({ providedIn: 'root' })
 export class CourseService {
-  private readonly apiUrl = 'http://localhost:8080/api/courses';
+  private readonly apiUrl = `${API_BASE_URL}/courses`;
 
   constructor(private http: HttpClient) {}
 

@@ -1,3 +1,4 @@
+import { API_BASE_URL } from './api.config';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -5,7 +6,7 @@ import { CareerPlan, InternalJob, JobApplication } from './feature-models';
 
 @Injectable({ providedIn: 'root' })
 export class CareerService {
-  private readonly apiUrl = 'http://localhost:8080/api/career';
+  private readonly apiUrl = `${API_BASE_URL}/career`;
 
   constructor(private http: HttpClient) {}
 
