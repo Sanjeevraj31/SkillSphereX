@@ -238,12 +238,18 @@ npm run build
 
 ## GitHub Repositories
 
-- [Infosistraining](https://github.com/viggu-debuggu/Infosistraining)
-- [SkillSphere Nexus](https://github.com/ranga0011/skillsphere-nexus)
+https://github.com/Sanjeevraj31/SkillSphereX
 
 ---
 
 ## License
 
 This project is licensed under the [MIT License](./LICENSE).
+
+---
+
+## Deployed Link
+
+https://skillspherex.pages.dev/
+https://skillspherex.onrender.com/actuator/health (Backend)
 
